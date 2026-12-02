@@ -91,9 +91,14 @@ for (const p of pages) {
   for (const rich of original.richtext) {
     // Intentional text changes (src/text-renames.json) are mapped from the
     // original audit text to the new wording before comparing.
-    let value = plain(rich);
-    for (const [from, to] of textRenames)
-      value = value.replaceAll(plain(from), plain(to));
+    // An entry may name a page slug as a third item to apply only there. Header
+    // text (the chrome set below) is never rewritten.
+    const raw = plain(rich);
+    let value = raw;
+    if (!chrome.has(raw))
+      for (const [from, to, page] of textRenames)
+        if (!page || page === p.slug)
+          value = value.replaceAll(plain(from), plain(to));
     if (
       !chrome.has(value) &&
       !sourceBlocks.some((n) => plain(n.html) === value)
