@@ -41,7 +41,7 @@ for (const p of pages) {
     fs.mkdirSync("dist/layouts", { recursive: true });
     fs.writeFileSync(`dist/layouts/engineering-${p.slug}.css`, engineeringLayoutStyles(layout));
   }
-  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><title>${esc(p.title)}</title><link rel="preload" href="/fonts/00915920e370-helvetica-w01-roman.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css">${layout ? `<link rel="stylesheet" href="/layouts/engineering-${p.slug}.css">` : ""}<script src="/app.js" defer></script></head><body class="page-${p.slug} category-${category(p.slug)} ${indexes.has(p.slug) ? "index-page" : ""} ${panels.has(p.slug) ? "panel-page" : ""} ${p.nav.length ? "case-study" : ""} ${layout ? "engineering-layout-page" : ""}">${
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFFFFF"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><title>${esc(p.title)}</title><link rel="preload" href="/fonts/00915920e370-helvetica-w01-roman.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/styles.css">${layout ? `<link rel="stylesheet" href="/layouts/engineering-${p.slug}.css">` : ""}<script src="/app.js" defer></script></head><body class="page-${p.slug} category-${category(p.slug)} ${indexes.has(p.slug) ? "index-page" : ""} ${panels.has(p.slug) ? "panel-page" : ""} ${p.nav.length ? "case-study" : ""} ${layout ? "engineering-layout-page" : ""}">${
     blank
       ? '<main id="main" aria-label="Fullscreen Page"></main>'
       : SiteHeader(p) +
@@ -70,6 +70,6 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   "dist/404.html",
-  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404</title><link rel="stylesheet" href="/styles.css"><main><h1>404</h1><a href="/">CHARLENE</a></main></html>',
+  '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>404</title><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="stylesheet" href="/styles.css"><main><h1>404</h1><a href="/">CHARLENE</a></main></html>',
 );
 console.log(`Built ${pages.length} shared responsive pages in dist/`);
