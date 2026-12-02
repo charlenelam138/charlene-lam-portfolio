@@ -74,7 +74,7 @@ export const indexes = new Set(["home", "engineering", "design", "art"]);
 // rendered. They stay in src/content.json and the video files stay in public/.
 export const omittedVideoIds = new Set(["comp-lkobaciy", "comp-l96h57jb"]);
 // Same for the animated GIF at the top of the Art page.
-export const omittedImageIds = new Set(["img_comp-m3x42dxq"]);
+export const omittedImageIds = new Set(["img_comp-m3x42dxq", "img_comp-m3tuwomc2"]);
 export const panels = new Set([
   "sageware",
   "copy-of-sageware",

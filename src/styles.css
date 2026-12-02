@@ -624,7 +624,17 @@ figcaption .rich {
   grid-row: 1 / span 8;
   margin: 0;
 }
-.page-about main > .media, .page-about .about-photo  {
+/* The 8-row span leaves empty rows, and each still adds a row gap, which shows
+   as dead space below the last photo. Where the photos are the taller column
+   (wide screens) span only the 2 rows that hold content. Narrower than this the
+   text column is the taller one, and the longer span is what keeps the photos
+   packed, so it stays. */
+@media (min-width: 1000px)  {
+  .page-about main > .rich  {
+    grid-row: 1 / span 2;
+  }
+}
+.page-about main > .media,.page-about .about-photo  {
   grid-column: 2;
   margin: 0;
 }
